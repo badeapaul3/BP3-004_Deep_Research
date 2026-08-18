@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: gemini-deep-research
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL_NAME
+        value: gemini-3.5-flash-lite
+      - key: GRADIO_SERVER_NAME
+        value: 0.0.0.0
+      - key: SEND_REPORT
+        value: "false"
+      - key: GRADIO_USERNAME
+        sync: false
+      - key: GRADIO_PASSWORD
+        sync: false
